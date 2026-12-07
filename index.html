@@ -1,0 +1,2108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studio Adeline — Where Websites Grow</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Nunito:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --forest-deep: #1a2e1a;
+  --forest-mid: #2d4a2d;
+  --forest-light: #4a7c4a;
+  --moss: #6b8f5e;
+  --sage: #8faa7b;
+  --leaf: #a8c490;
+  --sunbeam: #f4e8a1;
+  --sunbeam-warm: #f5d76e;
+  --golden: #d4a843;
+  --petal-pink: #e8a0a0;
+  --berry: #c47070;
+  --bark: #5c3d2e;
+  --bark-light: #8b6b4a;
+  --cream: #f5ead6;
+  --cream-warm: #faf0df;
+  --sky-glow: #d4e8c2;
+  --body-text: #3a2e20;
+  --glow-green: rgba(168, 196, 144, 0.6);
+  --glow-gold: rgba(244, 232, 161, 0.7);
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: var(--moss) var(--forest-deep);
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--forest-deep);
+  color: var(--body-text);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* Custom cursor */
+.cursor-glow {
+  position: fixed;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--glow-gold) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 10000;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s, height 0.3s, opacity 0.3s;
+  mix-blend-mode: screen;
+}
+
+.cursor-glow.hovering {
+  width: 48px;
+  height: 48px;
+}
+
+.cursor-dot {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--sunbeam);
+  pointer-events: none;
+  z-index: 10001;
+  transform: translate(-50%, -50%);
+}
+
+/* Floating particles */
+.particles-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  animation: float-particle linear infinite;
+  opacity: 0;
+}
+
+@keyframes float-particle {
+  0% { opacity: 0; transform: translateY(100vh) translateX(0) scale(0); }
+  10% { opacity: 1; transform: translateY(90vh) translateX(10px) scale(1); }
+  50% { opacity: 0.8; transform: translateY(50vh) translateX(-15px) scale(1.2); }
+  90% { opacity: 0.3; transform: translateY(10vh) translateX(20px) scale(0.8); }
+  100% { opacity: 0; transform: translateY(-5vh) translateX(0) scale(0); }
+}
+
+/* =========== NAVIGATION =========== */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 20px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background 0.5s, backdrop-filter 0.5s;
+}
+
+nav.scrolled {
+  background: rgba(26, 46, 26, 0.85);
+  backdrop-filter: blur(12px);
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.nav-logo-img {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid var(--golden);
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+
+.nav-logo:hover .nav-logo-img {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.nav-logo-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--cream);
+  letter-spacing: 0.02em;
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--leaf);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  position: relative;
+  transition: color 0.3s;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--sunbeam);
+  transition: width 0.3s;
+}
+
+.nav-links a:hover {
+  color: var(--sunbeam);
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+/* =========== HERO SECTION =========== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: linear-gradient(180deg, #0d1f0d 0%, #1a2e1a 30%, #1e351e 60%, #223a22 100%);
+}
+
+.hero-forest-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* SVG forest silhouette layers */
+.forest-layer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+}
+
+.forest-layer-back {
+  height: 70%;
+  opacity: 0.3;
+}
+
+.forest-layer-mid {
+  height: 55%;
+  opacity: 0.5;
+}
+
+.forest-layer-front {
+  height: 40%;
+  opacity: 0.7;
+}
+
+/* Light rays */
+.hero-light-rays {
+  position: absolute;
+  top: -10%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120%;
+  height: 80%;
+  background: radial-gradient(ellipse at top center, rgba(244,232,161,0.15) 0%, transparent 60%);
+  animation: light-pulse 8s ease-in-out infinite;
+}
+
+@keyframes light-pulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+/* Floating mushrooms and plants in hero */
+.hero-mushroom {
+  position: absolute;
+  bottom: 8%;
+  opacity: 0.6;
+  animation: gentle-sway 6s ease-in-out infinite;
+}
+
+@keyframes gentle-sway {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  max-width: 800px;
+  padding: 0 40px;
+}
+
+.hero-subtitle {
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--sage);
+  margin-bottom: 24px;
+  opacity: 0;
+  animation: fadeInUp 1s ease 0.3s forwards;
+}
+
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.8rem, 6vw, 5.5rem);
+  font-weight: 300;
+  line-height: 1.1;
+  color: var(--cream);
+  margin-bottom: 28px;
+  opacity: 0;
+  animation: fadeInUp 1s ease 0.6s forwards;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--sunbeam);
+  text-shadow: 0 0 40px rgba(244, 232, 161, 0.3);
+}
+
+.hero-description {
+  font-size: 1.15rem;
+  line-height: 1.7;
+  color: var(--leaf);
+  max-width: 560px;
+  margin: 0 auto 40px;
+  opacity: 0;
+  animation: fadeInUp 1s ease 0.9s forwards;
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 40px;
+  background: linear-gradient(135deg, var(--moss) 0%, var(--forest-light) 100%);
+  color: var(--cream);
+  text-decoration: none;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  border-radius: 50px;
+  border: 1px solid rgba(168,196,144,0.3);
+  transition: all 0.4s;
+  opacity: 0;
+  animation: fadeInUp 1s ease 1.2s forwards;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--sunbeam) 0%, var(--golden) 100%);
+  opacity: 0;
+  transition: opacity 0.4s;
+  border-radius: 50px;
+}
+
+.hero-cta:hover::before {
+  opacity: 1;
+}
+
+.hero-cta:hover {
+  color: var(--forest-deep);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(244,232,161,0.3);
+}
+
+.hero-cta span {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-cta svg {
+  position: relative;
+  z-index: 1;
+  transition: transform 0.3s;
+}
+
+.hero-cta:hover svg {
+  transform: translateX(4px);
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  animation: fadeInUp 1s ease 1.5s forwards;
+}
+
+.scroll-indicator span {
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--sage);
+}
+
+.scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--sage), transparent);
+  animation: scroll-bounce 2s ease-in-out infinite;
+}
+
+@keyframes scroll-bounce {
+  0%, 100% { transform: scaleY(1); opacity: 1; }
+  50% { transform: scaleY(0.5); opacity: 0.3; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========== VINE BORDERS =========== */
+.vine-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 50;
+}
+
+.vine-left, .vine-right {
+  position: absolute;
+  top: 0;
+  width: 120px;
+  height: 100%;
+}
+
+.vine-left { left: 0; }
+.vine-right { right: 0; }
+
+.vine-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.vine-path {
+  fill: none;
+  stroke: var(--forest-light);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  opacity: 0.7;
+  stroke-dasharray: 2000;
+  stroke-dashoffset: 2000;
+  transition: stroke-dashoffset 0.1s linear;
+}
+
+.vine-leaf {
+  fill: var(--moss);
+  opacity: 0;
+  transform-origin: center;
+  transition: opacity 0.5s, transform 0.5s;
+}
+
+.vine-leaf.visible {
+  opacity: 0.8;
+}
+
+.vine-blossom {
+  fill: var(--petal-pink);
+  opacity: 0;
+  transition: opacity 0.8s;
+}
+
+.vine-blossom.visible {
+  opacity: 0.9;
+}
+
+/* =========== SECTION STYLES =========== */
+section {
+  position: relative;
+}
+
+.section-transition {
+  height: 120px;
+  background: linear-gradient(to bottom, var(--forest-deep), var(--cream-warm));
+  position: relative;
+  overflow: hidden;
+}
+
+.section-transition::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 60%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120'%3E%3Cpath d='M0,60 C200,20 400,80 600,50 C800,20 1000,70 1200,40 L1200,120 L0,120 Z' fill='%23faf0df'/%3E%3C/svg%3E") no-repeat bottom;
+  background-size: cover;
+}
+
+/* =========== OFFERINGS SECTION =========== */
+.offerings {
+  background: var(--cream-warm);
+  padding: 100px 40px 80px;
+  position: relative;
+}
+
+.offerings::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 200px;
+  background: linear-gradient(to bottom, rgba(250,240,223,0), var(--cream-warm));
+  pointer-events: none;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 64px;
+}
+
+.section-eyebrow {
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--moss);
+  margin-bottom: 16px;
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 400;
+  color: var(--bark);
+  line-height: 1.2;
+}
+
+.section-title em {
+  font-style: italic;
+  color: var(--forest-light);
+}
+
+.offerings-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.offering-card {
+  background: rgba(255,255,255,0.7);
+  border: 1px solid rgba(107,143,94,0.2);
+  border-radius: 20px;
+  padding: 48px 36px;
+  text-align: center;
+  transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.offering-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--moss), var(--sunbeam-warm), var(--petal-pink));
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.offering-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 60px rgba(45,74,45,0.12);
+  border-color: var(--moss);
+}
+
+.offering-card:hover::before {
+  opacity: 1;
+}
+
+.offering-icon {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+}
+
+.offering-icon.landing {
+  background: linear-gradient(135deg, rgba(168,196,144,0.3), rgba(168,196,144,0.1));
+}
+.offering-icon.onepage {
+  background: linear-gradient(135deg, rgba(244,232,161,0.3), rgba(244,232,161,0.1));
+}
+.offering-icon.full {
+  background: linear-gradient(135deg, rgba(196,112,112,0.2), rgba(232,160,160,0.1));
+}
+
+.offering-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--bark);
+  margin-bottom: 12px;
+}
+
+.offering-desc {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--bark-light);
+  margin-bottom: 20px;
+}
+
+.offering-timeline {
+  display: inline-block;
+  padding: 6px 16px;
+  background: rgba(107,143,94,0.1);
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--moss);
+  letter-spacing: 0.05em;
+}
+
+/* =========== PROJECT ESTIMATOR =========== */
+.estimator {
+  background: linear-gradient(180deg, var(--cream-warm) 0%, #eee5d2 100%);
+  padding: 80px 40px 100px;
+}
+
+.estimator-container {
+  max-width: 800px;
+  margin: 0 auto;
+  background: rgba(255,255,255,0.8);
+  border: 1px solid rgba(107,143,94,0.2);
+  border-radius: 28px;
+  padding: 56px 48px;
+  box-shadow: 0 12px 48px rgba(45,74,45,0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+.estimator-container::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -30%;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(168,196,144,0.15), transparent 70%);
+  pointer-events: none;
+}
+
+.estimator-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  font-weight: 500;
+  color: var(--bark);
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.estimator-subtitle {
+  text-align: center;
+  font-size: 0.95rem;
+  color: var(--bark-light);
+  margin-bottom: 40px;
+}
+
+.form-group {
+  margin-bottom: 28px;
+}
+
+.form-label {
+  display: block;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--bark);
+  margin-bottom: 10px;
+  letter-spacing: 0.03em;
+}
+
+.form-options {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.form-option {
+  flex: 1;
+  min-width: 120px;
+  padding: 14px 20px;
+  background: var(--cream-warm);
+  border: 2px solid rgba(107,143,94,0.15);
+  border-radius: 14px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--bark);
+}
+
+.form-option:hover {
+  border-color: var(--moss);
+  background: rgba(168,196,144,0.1);
+}
+
+.form-option.selected {
+  border-color: var(--forest-light);
+  background: rgba(74,124,74,0.1);
+  color: var(--forest-mid);
+  font-weight: 700;
+  box-shadow: 0 0 0 1px var(--forest-light);
+}
+
+.form-option .option-price-hint {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--moss);
+  margin-top: 4px;
+  font-weight: 400;
+}
+
+.form-checkboxes {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.form-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background: var(--cream-warm);
+  border: 2px solid rgba(107,143,94,0.1);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 0.88rem;
+  color: var(--bark);
+}
+
+.form-checkbox:hover {
+  border-color: var(--moss);
+}
+
+.form-checkbox.checked {
+  border-color: var(--forest-light);
+  background: rgba(74,124,74,0.08);
+}
+
+.form-checkbox .check-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: 2px solid var(--sage);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.3s;
+}
+
+.form-checkbox.checked .check-icon {
+  background: var(--forest-light);
+  border-color: var(--forest-light);
+}
+
+.estimate-result {
+  margin-top: 40px;
+  padding: 32px;
+  background: linear-gradient(135deg, var(--forest-deep), var(--forest-mid));
+  border-radius: 20px;
+  text-align: center;
+  color: var(--cream);
+}
+
+.estimate-label {
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sage);
+  margin-bottom: 8px;
+}
+
+.estimate-price {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3rem;
+  font-weight: 600;
+  color: var(--sunbeam);
+  margin-bottom: 4px;
+}
+
+.estimate-timeline {
+  font-size: 0.9rem;
+  color: var(--leaf);
+}
+
+.estimate-note {
+  font-size: 0.78rem;
+  color: var(--sage);
+  margin-top: 12px;
+  opacity: 0.8;
+}
+
+/* =========== PROCESS / TREE GROWTH SECTION =========== */
+.process-section {
+  background: linear-gradient(180deg, #eee5d2 0%, var(--cream-warm) 5%, var(--cream-warm) 95%, var(--forest-deep) 100%);
+  padding: 100px 40px 120px;
+  overflow: hidden;
+}
+
+.process-intro {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 80px;
+}
+
+.process-intro p {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--bark-light);
+  margin-top: 20px;
+  font-style: italic;
+}
+
+.tree-timeline {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Central trunk line */
+.tree-trunk-line {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(to bottom, var(--bark-light), var(--bark), var(--forest-mid));
+  transform: translateX(-50%);
+  border-radius: 2px;
+}
+
+.tree-stage {
+  display: flex;
+  align-items: center;
+  margin-bottom: 80px;
+  position: relative;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.tree-stage.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.tree-stage:nth-child(odd) {
+  flex-direction: row;
+}
+
+.tree-stage:nth-child(even) {
+  flex-direction: row-reverse;
+}
+
+.tree-illustration {
+  flex: 0 0 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.tree-svg-container {
+  width: 200px;
+  height: 220px;
+}
+
+.tree-info {
+  flex: 0 0 50%;
+  padding: 20px 40px;
+}
+
+.tree-stage-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3.5rem;
+  font-weight: 300;
+  color: rgba(107,143,94,0.2);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.tree-stage-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--bark);
+  margin-bottom: 12px;
+}
+
+.tree-stage-desc {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--bark-light);
+}
+
+.tree-stage-timeline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 5px 14px;
+  background: rgba(107,143,94,0.1);
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--moss);
+}
+
+/* Central node on trunk */
+.trunk-node {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--moss);
+  border: 3px solid var(--cream-warm);
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  transition: all 0.5s;
+}
+
+.tree-stage.visible .trunk-node {
+  background: var(--sunbeam-warm);
+  box-shadow: 0 0 16px rgba(244,232,161,0.4);
+}
+
+/* Updates note */
+.updates-note {
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 32px;
+  background: rgba(255,255,255,0.6);
+  border: 1px solid rgba(107,143,94,0.15);
+  border-radius: 20px;
+}
+
+.updates-note p {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--bark-light);
+}
+
+.updates-note strong {
+  color: var(--bark);
+}
+
+/* =========== MAINTENANCE SECTION =========== */
+.maintenance {
+  background: var(--forest-deep);
+  padding: 100px 40px;
+  text-align: center;
+}
+
+.maintenance .section-eyebrow {
+  color: var(--sage);
+}
+
+.maintenance .section-title {
+  color: var(--cream);
+}
+
+.maintenance .section-title em {
+  color: var(--sunbeam);
+}
+
+.maintenance-desc {
+  max-width: 600px;
+  margin: 20px auto 48px;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--leaf);
+}
+
+.maintenance-features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 900px;
+  margin: 0 auto 40px;
+}
+
+.maint-feature {
+  padding: 32px 24px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(168,196,144,0.15);
+  border-radius: 16px;
+  transition: all 0.4s;
+}
+
+.maint-feature:hover {
+  background: rgba(255,255,255,0.08);
+  border-color: var(--moss);
+  transform: translateY(-4px);
+}
+
+.maint-feature-icon {
+  font-size: 1.6rem;
+  margin-bottom: 16px;
+}
+
+.maint-feature-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--cream);
+  margin-bottom: 8px;
+}
+
+.maint-feature-desc {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--sage);
+}
+
+.maintenance-note {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 20px 28px;
+  background: rgba(244,232,161,0.08);
+  border: 1px solid rgba(244,232,161,0.15);
+  border-radius: 14px;
+  font-size: 0.85rem;
+  color: var(--leaf);
+  line-height: 1.5;
+}
+
+/* =========== FOOTER / CONTACT =========== */
+.footer-section {
+  position: relative;
+  background: linear-gradient(180deg, var(--forest-deep) 0%, #1e3a1e 50%, #2a5a2a 100%);
+  padding: 80px 40px 60px;
+  overflow: hidden;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Grass ground */
+.grass-ground {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 55%;
+  background: linear-gradient(to top, #3a6b2a 0%, #4a8040 30%, #5a9050 60%, transparent 100%);
+  opacity: 0.5;
+}
+
+.grass-blades {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 60%;
+}
+
+.footer-content {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.footer-illustration {
+  width: 280px;
+  margin: 0 auto 40px;
+  position: relative;
+}
+
+.footer-character-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* SVG character lying in grass */
+.footer-character-placeholder svg {
+  width: 100%;
+  height: 100%;
+}
+
+.footer-tagline {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  font-weight: 400;
+  color: var(--cream);
+  margin-bottom: 16px;
+  line-height: 1.2;
+}
+
+.footer-tagline em {
+  font-style: italic;
+  color: var(--sunbeam);
+}
+
+.footer-text {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--leaf);
+  margin-bottom: 32px;
+}
+
+.footer-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 40px;
+  background: linear-gradient(135deg, var(--sunbeam) 0%, var(--golden) 100%);
+  color: var(--forest-deep);
+  text-decoration: none;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+  border-radius: 50px;
+  transition: all 0.4s;
+}
+
+.footer-cta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 32px rgba(244,232,161,0.3);
+}
+
+.footer-bottom {
+  position: relative;
+  z-index: 10;
+  margin-top: auto;
+  padding-top: 60px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(168,196,144,0.15);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  color: var(--sage);
+  opacity: 0.7;
+}
+
+/* =========== RESPONSIVE =========== */
+@media (max-width: 768px) {
+  .offerings-grid {
+    grid-template-columns: 1fr;
+    max-width: 400px;
+  }
+
+  .maintenance-features {
+    grid-template-columns: 1fr;
+    max-width: 400px;
+  }
+
+  .tree-stage, .tree-stage:nth-child(even) {
+    flex-direction: column !important;
+  }
+
+  .tree-trunk-line { display: none; }
+  .trunk-node { display: none; }
+
+  .tree-info {
+    text-align: center;
+    padding: 20px;
+  }
+
+  .form-checkboxes {
+    grid-template-columns: 1fr;
+  }
+
+  nav {
+    padding: 12px 16px;
+    background: rgba(26, 46, 26, 0.97);
+    backdrop-filter: blur(12px);
+    flex-wrap: nowrap;
+  }
+
+  .nav-logo-text { display: none; }
+
+  .nav-links {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(26, 46, 26, 0.98);
+    backdrop-filter: blur(16px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    z-index: 999;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+
+  .nav-links.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .nav-links a {
+    font-size: 1.2rem;
+    color: var(--cream);
+  }
+
+  .lang-toggle {
+    margin-left: auto;
+    margin-right: 12px;
+  }
+
+  .hamburger {
+    display: flex;
+    z-index: 1000;
+  }
+
+  .vine-left, .vine-right { width: 60px; }
+
+  .estimator-container { padding: 36px 24px; }
+}
+
+/* =========== SCROLL REVEAL =========== */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Specific delays for staggered reveals */
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+
+/* =========== DAISIES in footer =========== */
+.daisy {
+  position: absolute;
+  bottom: 0;
+}
+
+@keyframes daisy-sway {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+
+/* =========== HAMBURGER MENU =========== */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 28px;
+  height: 28px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.hamburger span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--cream);
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+
+.hamburger.open span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+.hamburger.open span:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.open span:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* =========== LANGUAGE TOGGLE =========== */
+.lang-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(168,196,144,0.25);
+  border-radius: 20px;
+  overflow: hidden;
+  margin-left: 24px;
+}
+
+.lang-btn {
+  padding: 6px 14px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--sage);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.lang-btn.active {
+  background: rgba(168,196,144,0.25);
+  color: var(--sunbeam);
+}
+
+.lang-btn:hover:not(.active) {
+  color: var(--cream);
+}
+
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor-glow" id="cursorGlow"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<!-- Floating Particles -->
+<div class="particles-container" id="particles"></div>
+
+<!-- Growing Vine Borders -->
+<div class="vine-container" id="vineContainer">
+  <div class="vine-left">
+    <svg class="vine-svg" viewBox="0 0 120 1000" preserveAspectRatio="none">
+      <path class="vine-path" id="vineLeftPath" d="
+        M60,0 C70,50 40,100 55,150 C70,200 35,250 50,300
+        C65,350 30,400 50,450 C70,500 35,550 55,600
+        C75,650 40,700 55,750 C70,800 35,850 50,900
+        C65,950 45,980 55,1000
+      "/>
+      <!-- Leaves on left vine -->
+      <ellipse class="vine-leaf" cx="35" cy="150" rx="18" ry="10" transform="rotate(-30, 35, 150)"/>
+      <ellipse class="vine-leaf" cx="70" cy="300" rx="16" ry="9" transform="rotate(20, 70, 300)"/>
+      <ellipse class="vine-leaf" cx="30" cy="450" rx="18" ry="10" transform="rotate(-25, 30, 450)"/>
+      <ellipse class="vine-leaf" cx="72" cy="600" rx="15" ry="9" transform="rotate(30, 72, 600)"/>
+      <ellipse class="vine-leaf" cx="38" cy="750" rx="17" ry="10" transform="rotate(-20, 38, 750)"/>
+      <ellipse class="vine-leaf" cx="65" cy="900" rx="16" ry="9" transform="rotate(25, 65, 900)"/>
+      <!-- Blossoms -->
+      <circle class="vine-blossom" cx="25" cy="200" r="5"/>
+      <circle class="vine-blossom" cx="20" cy="210" r="4"/>
+      <circle class="vine-blossom" cx="30" cy="207" r="3.5"/>
+      <circle class="vine-blossom" cx="60" cy="500" r="5"/>
+      <circle class="vine-blossom" cx="55" cy="510" r="4"/>
+      <circle class="vine-blossom" cx="65" cy="508" r="3.5"/>
+      <circle class="vine-blossom" cx="35" cy="800" r="5"/>
+      <circle class="vine-blossom" cx="30" cy="810" r="4"/>
+      <circle class="vine-blossom" cx="40" cy="808" r="3.5"/>
+    </svg>
+  </div>
+  <div class="vine-right">
+    <svg class="vine-svg" viewBox="0 0 120 1000" preserveAspectRatio="none">
+      <path class="vine-path" id="vineRightPath" d="
+        M60,0 C50,50 80,100 65,150 C50,200 85,250 70,300
+        C55,350 90,400 70,450 C50,500 85,550 65,600
+        C45,650 80,700 65,750 C50,800 85,850 70,900
+        C55,950 75,980 65,1000
+      "/>
+      <ellipse class="vine-leaf" cx="85" cy="180" rx="18" ry="10" transform="rotate(25, 85, 180)"/>
+      <ellipse class="vine-leaf" cx="50" cy="330" rx="16" ry="9" transform="rotate(-20, 50, 330)"/>
+      <ellipse class="vine-leaf" cx="88" cy="480" rx="18" ry="10" transform="rotate(30, 88, 480)"/>
+      <ellipse class="vine-leaf" cx="48" cy="630" rx="15" ry="9" transform="rotate(-25, 48, 630)"/>
+      <ellipse class="vine-leaf" cx="82" cy="780" rx="17" ry="10" transform="rotate(20, 82, 780)"/>
+      <ellipse class="vine-leaf" cx="55" cy="930" rx="16" ry="9" transform="rotate(-30, 55, 930)"/>
+      <!-- Blossoms right side -->
+      <circle class="vine-blossom" cx="90" cy="250" r="5"/>
+      <circle class="vine-blossom" cx="95" cy="260" r="4"/>
+      <circle class="vine-blossom" cx="85" cy="257" r="3.5"/>
+      <circle class="vine-blossom" cx="55" cy="550" r="5"/>
+      <circle class="vine-blossom" cx="50" cy="560" r="4"/>
+      <circle class="vine-blossom" cx="60" cy="558" r="3.5"/>
+      <circle class="vine-blossom" cx="85" cy="850" r="5"/>
+      <circle class="vine-blossom" cx="80" cy="860" r="4"/>
+      <circle class="vine-blossom" cx="90" cy="858" r="3.5"/>
+    </svg>
+  </div>
+</div>
+
+<!-- =========== NAVIGATION =========== -->
+<nav id="nav">
+  <a href="#hero" class="nav-logo">
+    <img class="nav-logo-img" src="adeline-logo.png" alt="Studio Adeline logo">
+    <span class="nav-logo-text">Studio Adeline</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#offerings" data-lang-en="Services" data-lang-de="Leistungen">Services</a></li>
+    <li><a href="#estimator" data-lang-en="Estimator" data-lang-de="Kalkulator">Estimator</a></li>
+    <li><a href="#process" data-lang-en="Process" data-lang-de="Prozess">Process</a></li>
+    <li><a href="#contact" data-lang-en="Contact" data-lang-de="Kontakt">Contact</a></li>
+  </ul>
+  <div class="lang-toggle">
+    <button class="lang-btn active" onclick="setLanguage('en')">EN</button>
+    <button class="lang-btn" onclick="setLanguage('de')">DE</button>
+  </div>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- =========== HERO =========== -->
+<section class="hero" id="hero">
+  <div class="hero-forest-bg">
+    <div class="hero-light-rays"></div>
+    <!-- Forest silhouette layers -->
+    <svg class="forest-layer forest-layer-back" viewBox="0 0 1200 400" preserveAspectRatio="none" style="bottom: 0; position: absolute;">
+      <path d="M0,400 L0,200 C50,180 70,120 100,140 C130,160 150,80 180,100 C210,120 230,60 260,80 C290,100 310,40 340,70 C370,100 390,50 420,80 C450,110 470,30 500,60 C530,90 550,50 580,70 C610,90 630,40 660,65 C690,90 710,50 740,75 C770,100 790,60 820,80 C850,100 870,40 900,70 C930,100 950,60 980,80 C1010,100 1030,50 1060,75 C1090,100 1110,70 1140,90 C1170,110 1190,80 1200,100 L1200,400 Z" fill="rgba(45,74,45,0.4)"/>
+    </svg>
+    <svg class="forest-layer forest-layer-mid" viewBox="0 0 1200 300" preserveAspectRatio="none" style="bottom: 0; position: absolute;">
+      <path d="M0,300 L0,180 C40,160 60,100 90,120 C120,140 150,60 180,90 C210,120 250,50 280,80 C310,110 350,40 380,75 C410,110 450,30 480,65 C510,100 550,50 580,80 C610,110 650,60 680,85 C710,110 750,50 780,80 C810,110 850,60 880,85 C910,110 950,70 980,90 C1010,110 1050,60 1080,85 C1110,110 1150,80 1200,95 L1200,300 Z" fill="rgba(45,74,45,0.5)"/>
+    </svg>
+    <svg class="forest-layer forest-layer-front" viewBox="0 0 1200 250" preserveAspectRatio="none" style="bottom: 0; position: absolute;">
+      <path d="M0,250 L0,180 C30,170 50,140 80,150 C110,160 130,120 160,135 C190,150 220,100 250,120 C280,140 310,110 340,125 C370,140 400,100 430,115 C460,130 490,100 520,115 C550,130 580,95 610,110 C640,125 670,100 700,115 C730,130 760,100 790,115 C820,130 850,105 880,118 C910,130 940,105 970,118 C1000,130 1030,110 1060,120 C1090,130 1120,115 1150,125 C1180,135 1195,125 1200,130 L1200,250 Z" fill="rgba(26,46,26,0.8)"/>
+    </svg>
+    <!-- Small mushrooms -->
+    <svg class="hero-mushroom" style="left: 8%; bottom: 12%;" width="40" height="50" viewBox="0 0 40 50">
+      <ellipse cx="20" cy="20" rx="18" ry="14" fill="#c47070" opacity="0.7"/>
+      <rect x="17" y="20" width="6" height="20" rx="3" fill="#e8d8c8" opacity="0.6"/>
+      <circle cx="14" cy="16" r="3" fill="#e8a0a0" opacity="0.5"/>
+      <circle cx="25" cy="12" r="2" fill="#e8a0a0" opacity="0.5"/>
+    </svg>
+    <svg class="hero-mushroom" style="right: 12%; bottom: 10%; animation-delay: -2s;" width="30" height="40" viewBox="0 0 30 40">
+      <ellipse cx="15" cy="15" rx="13" ry="11" fill="#d4a843" opacity="0.5"/>
+      <rect x="12" y="15" width="5" height="18" rx="2.5" fill="#e8d8c8" opacity="0.5"/>
+    </svg>
+    <svg class="hero-mushroom" style="right: 30%; bottom: 8%; animation-delay: -4s;" width="25" height="35" viewBox="0 0 25 35">
+      <ellipse cx="12" cy="12" rx="10" ry="9" fill="#8faa7b" opacity="0.5"/>
+      <rect x="10" y="12" width="4" height="16" rx="2" fill="#e8d8c8" opacity="0.5"/>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <p class="hero-subtitle" data-lang-en="Web Design Studio" data-lang-de="Webdesign-Studio">Web Design Studio</p>
+    <h1 class="hero-title" data-lang-en-html="I'll grow your <em>perfect</em> website" data-lang-de-html="Ich lasse deine <em>perfekte</em> Website wachsen">I'll grow your <em>perfect</em> website</h1>
+    <p class="hero-description" data-lang-en="From a tiny seed of an idea to a flourishing digital presence — I craft websites that are as alive and vibrant as you are." data-lang-de="Von einem kleinen Samenkorn einer Idee zu einer blühenden digitalen Präsenz — ich gestalte Websites, die so lebendig und einzigartig sind wie du.">From a tiny seed of an idea to a flourishing digital presence — I craft websites that are as alive and vibrant as you are.</p>
+    <a href="#estimator" class="hero-cta">
+      <span data-lang-en="Start Your Journey" data-lang-de="Starte deine Reise">Start Your Journey</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </a>
+  </div>
+
+  <div class="scroll-indicator">
+    <span data-lang-en="Explore" data-lang-de="Entdecken">Explore</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- Section Transition -->
+<div class="section-transition"></div>
+
+<!-- =========== OFFERINGS =========== -->
+<section class="offerings" id="offerings">
+  <div class="section-header reveal">
+    <p class="section-eyebrow" data-lang-en="What I Create" data-lang-de="Was ich erschaffe">What I Create</p>
+    <h2 class="section-title" data-lang-en-html="Beautiful websites, <em>thoughtfully</em> built" data-lang-de-html="Schöne Websites, <em>durchdacht</em> gestaltet">Beautiful websites, <em>thoughtfully</em> built</h2>
+  </div>
+
+  <div class="offerings-grid">
+    <div class="offering-card reveal reveal-delay-1">
+      <div class="offering-icon landing">🌱</div>
+      <h3 class="offering-name" data-lang-en="Landing Page" data-lang-de="Landing Page">Landing Page</h3>
+      <p class="offering-desc" data-lang-en="A single, focused page designed to captivate visitors and drive action. Perfect for launches, campaigns, and first impressions." data-lang-de="Eine einzelne, fokussierte Seite, die Besucher begeistert und zum Handeln bewegt. Perfekt für Launches, Kampagnen und den ersten Eindruck.">A single, focused page designed to captivate visitors and drive action. Perfect for launches, campaigns, and first impressions.</p>
+      <span class="offering-timeline" data-lang-en="~2–3 weeks" data-lang-de="~2–3 Wochen">~2–3 weeks</span>
+    </div>
+    <div class="offering-card reveal reveal-delay-2">
+      <div class="offering-icon onepage">🌿</div>
+      <h3 class="offering-name" data-lang-en="One-Page Website" data-lang-de="One-Page Website">One-Page Website</h3>
+      <p class="offering-desc" data-lang-en="Everything your audience needs, elegantly woven into a single scrolling experience. Ideal for solo entrepreneurs and creatives." data-lang-de="Alles, was dein Publikum braucht, elegant verwoben in ein einziges Scroll-Erlebnis. Ideal für Selbstständige und Kreative.">Everything your audience needs, elegantly woven into a single scrolling experience. Ideal for solo entrepreneurs and creatives.</p>
+      <span class="offering-timeline" data-lang-en="~4 weeks" data-lang-de="~4 Wochen">~4 weeks</span>
+    </div>
+    <div class="offering-card reveal reveal-delay-3">
+      <div class="offering-icon full">🌳</div>
+      <h3 class="offering-name" data-lang-en="Full Website" data-lang-de="Komplette Website">Full Website</h3>
+      <p class="offering-desc" data-lang-en="A multi-page digital ecosystem tailored to your brand. For businesses ready to make a lasting, professional impact online." data-lang-de="Ein mehrseitiges digitales Ökosystem, maßgeschneidert für deine Marke. Für Unternehmen, die online einen bleibenden, professionellen Eindruck hinterlassen wollen.">A multi-page digital ecosystem tailored to your brand. For businesses ready to make a lasting, professional impact online.</p>
+      <span class="offering-timeline" data-lang-en="1–3 months" data-lang-de="1–3 Monate">1–3 months</span>
+    </div>
+  </div>
+</section>
+
+<!-- =========== PROJECT ESTIMATOR =========== -->
+<section class="estimator" id="estimator">
+  <div class="section-header reveal">
+    <p class="section-eyebrow" data-lang-en="Project Estimator" data-lang-de="Projektkalkulator">Project Estimator</p>
+    <h2 class="section-title" data-lang-en-html="Let's <em>plan</em> your project" data-lang-de-html="Lass uns dein Projekt <em>planen</em>">Let's <em>plan</em> your project</h2>
+  </div>
+
+  <div class="estimator-container reveal">
+    <p class="estimator-subtitle" data-lang-en="Get a ballpark estimate for your dream website." data-lang-de="Erhalte eine grobe Schätzung für deine Traumwebsite.">Get a ballpark estimate for your dream website.</p>
+
+    <div class="form-group">
+      <label class="form-label" data-lang-en="What type of website do you need?" data-lang-de="Welche Art von Website brauchst du?">What type of website do you need?</label>
+      <div class="form-options" id="typeOptions">
+        <div class="form-option" data-value="landing" data-base="900" onclick="selectOption(this, 'typeOptions')">
+          🌱 Landing Page
+          <span class="option-price-hint">from €900</span>
+        </div>
+        <div class="form-option" data-value="onepage" data-base="1800" onclick="selectOption(this, 'typeOptions')">
+          🌿 One-Pager
+          <span class="option-price-hint">from €1,800</span>
+        </div>
+        <div class="form-option" data-value="full" data-base="3500" onclick="selectOption(this, 'typeOptions')">
+          🌳 Full Website
+          <span class="option-price-hint">from €3,500</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" data-lang-en="How many pages? (for full websites)" data-lang-de="Wie viele Seiten? (für komplette Websites)">How many pages? (for full websites)</label>
+      <div class="form-options" id="pageOptions">
+        <div class="form-option" data-value="5" data-mult="1" onclick="selectOption(this, 'pageOptions')" data-lang-en="Up to 5" data-lang-de="Bis zu 5">Up to 5</div>
+        <div class="form-option" data-value="10" data-mult="1.4" onclick="selectOption(this, 'pageOptions')">6–10</div>
+        <div class="form-option" data-value="15" data-mult="1.8" onclick="selectOption(this, 'pageOptions')">11–15</div>
+        <div class="form-option" data-value="20" data-mult="2.2" onclick="selectOption(this, 'pageOptions')">15+</div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" data-lang-en="Who is this for?" data-lang-de="Für wen ist das?">Who is this for?</label>
+      <div class="form-options" id="clientOptions">
+        <div class="form-option" data-value="solo" data-mult="1" onclick="selectOption(this, 'clientOptions')" data-lang-en="Solo Entrepreneur" data-lang-de="Selbstständig">Solo Entrepreneur</div>
+        <div class="form-option" data-value="small" data-mult="1.2" onclick="selectOption(this, 'clientOptions')" data-lang-en="Small Business" data-lang-de="Kleinunternehmen">Small Business</div>
+        <div class="form-option" data-value="company" data-mult="1.5" onclick="selectOption(this, 'clientOptions')" data-lang-en="Company / Agency" data-lang-de="Unternehmen / Agentur">Company / Agency</div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" data-lang-en="Any extras?" data-lang-de="Extras gewünscht?">Any extras?</label>
+      <div class="form-checkboxes" id="extras">
+        <div class="form-checkbox" data-value="600" onclick="toggleCheckbox(this)">
+          <span class="check-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2"><polyline points="2,6 5,9 10,3"/></svg></span>
+          <span data-lang-en="Professional Photoshoot" data-lang-de="Professionelles Fotoshooting">Professional Photoshoot</span>
+        </div>
+        <div class="form-checkbox" data-value="400" onclick="toggleCheckbox(this)">
+          <span class="check-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2"><polyline points="2,6 5,9 10,3"/></svg></span>
+          <span data-lang-en="Copywriting" data-lang-de="Texterstellung">Copywriting</span>
+        </div>
+        <div class="form-checkbox" data-value="500" onclick="toggleCheckbox(this)">
+          <span class="check-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2"><polyline points="2,6 5,9 10,3"/></svg></span>
+          <span data-lang-en="SEO Optimization" data-lang-de="SEO-Optimierung">SEO Optimization</span>
+        </div>
+        <div class="form-checkbox" data-value="350" onclick="toggleCheckbox(this)">
+          <span class="check-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2"><polyline points="2,6 5,9 10,3"/></svg></span>
+          <span data-lang-en="Custom Animations" data-lang-de="Individuelle Animationen">Custom Animations</span>
+        </div>
+        <div class="form-checkbox" data-value="300" onclick="toggleCheckbox(this)">
+          <span class="check-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2"><polyline points="2,6 5,9 10,3"/></svg></span>
+          <span data-lang-en="Brand Identity Design" data-lang-de="Markenidentität-Design">Brand Identity Design</span>
+        </div>
+        <div class="form-checkbox" data-value="250" onclick="toggleCheckbox(this)">
+          <span class="check-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2"><polyline points="2,6 5,9 10,3"/></svg></span>
+          <span data-lang-en="Monthly Maintenance" data-lang-de="Monatliche Wartung">Monthly Maintenance</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="estimate-result" id="estimateResult">
+      <p class="estimate-label" data-lang-en="Estimated Investment" data-lang-de="Geschätzte Investition">Estimated Investment</p>
+      <p class="estimate-price" id="estimatePrice">€—</p>
+      <p class="estimate-timeline" id="estimateTimeline" data-lang-en="Select options above to see your estimate" data-lang-de="Wähle oben Optionen aus, um deine Schätzung zu sehen">Select options above to see your estimate</p>
+      <p class="estimate-note" data-lang-en="*This is a rough ballpark. Every project is unique — let's chat for a precise quote." data-lang-de="*Dies ist eine grobe Schätzung. Jedes Projekt ist einzigartig — lass uns für ein genaues Angebot sprechen.">*This is a rough ballpark. Every project is unique — let's chat for a precise quote.</p>
+    </div>
+  </div>
+</section>
+
+<!-- =========== PROCESS / TREE GROWTH =========== -->
+<section class="process-section" id="process">
+  <div class="process-intro reveal">
+    <p class="section-eyebrow" data-lang-en="The Journey" data-lang-de="Die Reise">The Journey</p>
+    <h2 class="section-title" data-lang-en-html="How your website <em>comes to life</em>" data-lang-de-html="Wie deine Website <em>zum Leben erwacht</em>">How your website <em>comes to life</em></h2>
+    <p data-lang-en="Like nurturing a tree from seed to canopy, every great website needs patience, care, and the right conditions to flourish." data-lang-de="Wie einen Baum vom Samen bis zur Krone zu pflegen, braucht jede großartige Website Geduld, Sorgfalt und die richtigen Bedingungen zum Gedeihen.">Like nurturing a tree from seed to canopy, every great website needs patience, care, and the right conditions to flourish.</p>
+  </div>
+
+  <div class="tree-timeline">
+    <div class="tree-trunk-line"></div>
+
+    <!-- Stage 1: Seed -->
+    <div class="tree-stage">
+      <div class="tree-illustration">
+        <div class="tree-svg-container">
+          <svg viewBox="0 0 200 220" width="200" height="220">
+            <!-- Ground -->
+            <ellipse cx="100" cy="190" rx="70" ry="20" fill="var(--sage)" opacity="0.3"/>
+            <ellipse cx="100" cy="190" rx="50" ry="14" fill="var(--leaf)" opacity="0.4"/>
+            <!-- Light beam -->
+            <polygon points="80,0 120,0 130,170 70,170" fill="url(#lightBeam1)" opacity="0.15"/>
+            <!-- Seedling -->
+            <line x1="100" y1="190" x2="100" y2="150" stroke="var(--moss)" stroke-width="3" stroke-linecap="round"/>
+            <ellipse cx="90" cy="155" rx="12" ry="7" fill="var(--leaf)" transform="rotate(-30, 90, 155)"/>
+            <ellipse cx="112" cy="148" rx="10" ry="6" fill="var(--sage)" transform="rotate(25, 112, 148)"/>
+            <!-- Sparkles -->
+            <circle cx="80" cy="130" r="2" fill="var(--sunbeam)" opacity="0.8">
+              <animate attributeName="opacity" values="0.3;1;0.3" dur="3s" repeatCount="indefinite"/>
+            </circle>
+            <circle cx="125" cy="120" r="1.5" fill="var(--sunbeam)" opacity="0.6">
+              <animate attributeName="opacity" values="0.5;1;0.5" dur="2.5s" repeatCount="indefinite"/>
+            </circle>
+            <defs>
+              <linearGradient id="lightBeam1" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="var(--sunbeam)" stop-opacity="0.8"/>
+                <stop offset="100%" stop-color="var(--sunbeam)" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+      </div>
+      <div class="tree-info">
+        <div class="tree-stage-number">01</div>
+        <h3 class="tree-stage-title" data-lang-en="Planting the Seed" data-lang-de="Den Samen pflanzen">Planting the Seed</h3>
+        <p class="tree-stage-desc" data-lang-en="We begin with a conversation. I learn about your vision, your audience, and what makes you unique. Together, we define the scope, style, and structure of your future website." data-lang-de="Wir beginnen mit einem Gespräch. Ich lerne deine Vision, dein Publikum und das kennen, was dich einzigartig macht. Gemeinsam definieren wir Umfang, Stil und Struktur deiner zukünftigen Website.">We begin with a conversation. I learn about your vision, your audience, and what makes you unique. Together, we define the scope, style, and structure of your future website.</p>
+        <span class="tree-stage-timeline" data-lang-en-html="🗓 Week 1" data-lang-de-html="🗓 Woche 1">🗓 Week 1</span>
+      </div>
+      <div class="trunk-node"></div>
+    </div>
+
+    <!-- Stage 2: Sprout -->
+    <div class="tree-stage">
+      <div class="tree-illustration">
+        <div class="tree-svg-container">
+          <svg viewBox="0 0 200 220" width="200" height="220">
+            <ellipse cx="100" cy="190" rx="70" ry="20" fill="var(--sage)" opacity="0.3"/>
+            <ellipse cx="100" cy="190" rx="55" ry="16" fill="var(--leaf)" opacity="0.4"/>
+            <polygon points="85,0 115,0 125,160 75,160" fill="url(#lightBeam1)" opacity="0.12"/>
+            <!-- Small tree -->
+            <line x1="100" y1="190" x2="100" y2="110" stroke="var(--bark-light)" stroke-width="5" stroke-linecap="round"/>
+            <line x1="100" y1="140" x2="75" y2="115" stroke="var(--bark-light)" stroke-width="3" stroke-linecap="round"/>
+            <line x1="100" y1="125" x2="128" y2="100" stroke="var(--bark-light)" stroke-width="3" stroke-linecap="round"/>
+            <!-- Leaves cluster -->
+            <circle cx="75" cy="110" r="14" fill="var(--leaf)" opacity="0.7"/>
+            <circle cx="128" cy="95" r="12" fill="var(--sage)" opacity="0.7"/>
+            <circle cx="100" cy="100" r="16" fill="var(--moss)" opacity="0.6"/>
+            <circle cx="90" cy="95" r="10" fill="var(--leaf)" opacity="0.5"/>
+            <!-- Sparkles -->
+            <circle cx="65" cy="90" r="2" fill="var(--sunbeam)" opacity="0.7">
+              <animate attributeName="opacity" values="0.3;1;0.3" dur="2.8s" repeatCount="indefinite"/>
+            </circle>
+          </svg>
+        </div>
+      </div>
+      <div class="tree-info">
+        <div class="tree-stage-number">02</div>
+        <h3 class="tree-stage-title" data-lang-en="First Growth" data-lang-de="Erstes Wachstum">First Growth</h3>
+        <p class="tree-stage-desc" data-lang-en="I design and develop the first version of your website. You'll see your vision start to take shape — the layout, the colors, the feeling. This is where the magic begins to sprout." data-lang-de="Ich designe und entwickle die erste Version deiner Website. Du siehst, wie deine Vision Gestalt annimmt — das Layout, die Farben, das Gefühl. Hier beginnt die Magie zu sprießen.">I design and develop the first version of your website. You'll see your vision start to take shape — the layout, the colors, the feeling. This is where the magic begins to sprout.</p>
+        <span class="tree-stage-timeline" data-lang-en="📐 Version 1 + Feedback Round" data-lang-de="📐 Version 1 + Feedbackrunde">📐 Version 1 + Feedback Round</span>
+      </div>
+      <div class="trunk-node"></div>
+    </div>
+
+    <!-- Stage 3: Young Tree -->
+    <div class="tree-stage">
+      <div class="tree-illustration">
+        <div class="tree-svg-container">
+          <svg viewBox="0 0 200 220" width="200" height="220">
+            <ellipse cx="100" cy="195" rx="80" ry="22" fill="var(--sage)" opacity="0.3"/>
+            <ellipse cx="100" cy="195" rx="60" ry="16" fill="var(--leaf)" opacity="0.35"/>
+            <polygon points="80,0 120,0 130,150 70,150" fill="url(#lightBeam1)" opacity="0.1"/>
+            <!-- Trunk -->
+            <path d="M95,195 Q92,160 90,130 Q88,100 95,80" stroke="var(--bark)" stroke-width="7" fill="none" stroke-linecap="round"/>
+            <path d="M105,195 Q108,160 110,130 Q112,100 105,80" stroke="var(--bark)" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <!-- Branches -->
+            <line x1="92" y1="120" x2="60" y2="90" stroke="var(--bark)" stroke-width="4" stroke-linecap="round"/>
+            <line x1="108" y1="110" x2="145" y2="80" stroke="var(--bark)" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="100" y1="95" x2="75" y2="60" stroke="var(--bark)" stroke-width="3" stroke-linecap="round"/>
+            <line x1="100" y1="90" x2="130" y2="55" stroke="var(--bark)" stroke-width="3" stroke-linecap="round"/>
+            <!-- Canopy -->
+            <circle cx="60" cy="80" r="18" fill="var(--leaf)" opacity="0.6"/>
+            <circle cx="145" cy="72" r="16" fill="var(--sage)" opacity="0.6"/>
+            <circle cx="75" cy="55" r="20" fill="var(--moss)" opacity="0.5"/>
+            <circle cx="130" cy="48" r="18" fill="var(--leaf)" opacity="0.55"/>
+            <circle cx="100" cy="65" r="22" fill="var(--forest-light)" opacity="0.5"/>
+            <circle cx="88" cy="42" r="14" fill="var(--sage)" opacity="0.45"/>
+            <circle cx="115" cy="38" r="12" fill="var(--leaf)" opacity="0.4"/>
+            <!-- Blossoms -->
+            <circle cx="55" cy="70" r="4" fill="var(--petal-pink)" opacity="0.7"/>
+            <circle cx="140" cy="65" r="3" fill="var(--petal-pink)" opacity="0.6"/>
+          </svg>
+        </div>
+      </div>
+      <div class="tree-info">
+        <div class="tree-stage-number">03</div>
+        <h3 class="tree-stage-title" data-lang-en="Branching Out" data-lang-de="Sich verzweigen">Branching Out</h3>
+        <p class="tree-stage-desc" data-lang-en="Based on your feedback, I refine and expand. Version 2 brings more detail, more polish, more personality. The tree is growing strong — and a third round of refinements ensures every branch is perfect." data-lang-de="Basierend auf deinem Feedback verfeinere und erweitere ich. Version 2 bringt mehr Detail, mehr Feinschliff, mehr Persönlichkeit. Der Baum wächst kräftig — und eine dritte Runde stellt sicher, dass jeder Ast perfekt ist.">Based on your feedback, I refine and expand. Version 2 brings more detail, more polish, more personality. The tree is growing strong — and a third round of refinements ensures every branch is perfect.</p>
+        <span class="tree-stage-timeline" data-lang-en-html="🔄 Version 2 &amp; 3 + Refinements" data-lang-de-html="🔄 Version 2 &amp; 3 + Verfeinerungen">🔄 Version 2 &amp; 3 + Refinements</span>
+      </div>
+      <div class="trunk-node"></div>
+    </div>
+
+    <!-- Stage 4: Mighty Tree -->
+    <div class="tree-stage">
+      <div class="tree-illustration">
+        <div class="tree-svg-container">
+          <svg viewBox="-10 -20 220 260" width="200" height="220">
+            <!-- Rich ground -->
+            <ellipse cx="100" cy="210" rx="90" ry="22" fill="var(--sage)" opacity="0.35"/>
+            <ellipse cx="100" cy="210" rx="70" ry="16" fill="var(--leaf)" opacity="0.4"/>
+            <!-- Light rays -->
+            <polygon points="60,0 140,0 150,130 50,130" fill="url(#lightBeam1)" opacity="0.08"/>
+            <!-- Strong trunk -->
+            <path d="M88,210 Q80,170 82,140 Q84,110 88,85 Q92,60 95,45" stroke="var(--bark)" stroke-width="10" fill="none" stroke-linecap="round"/>
+            <path d="M112,210 Q120,170 118,140 Q116,110 112,85 Q108,60 105,45" stroke="var(--bark)" stroke-width="8" fill="none" stroke-linecap="round"/>
+            <!-- Major branches -->
+            <line x1="85" y1="120" x2="40" y2="80" stroke="var(--bark)" stroke-width="5" stroke-linecap="round"/>
+            <line x1="115" y1="110" x2="165" y2="70" stroke="var(--bark)" stroke-width="5" stroke-linecap="round"/>
+            <line x1="90" y1="90" x2="50" y2="45" stroke="var(--bark)" stroke-width="4" stroke-linecap="round"/>
+            <line x1="110" y1="85" x2="155" y2="40" stroke="var(--bark)" stroke-width="4" stroke-linecap="round"/>
+            <line x1="100" y1="60" x2="75" y2="25" stroke="var(--bark)" stroke-width="3" stroke-linecap="round"/>
+            <line x1="100" y1="55" x2="130" y2="20" stroke="var(--bark)" stroke-width="3" stroke-linecap="round"/>
+            <!-- Lush canopy -->
+            <circle cx="40" cy="70" r="22" fill="var(--moss)" opacity="0.6"/>
+            <circle cx="165" cy="60" r="20" fill="var(--leaf)" opacity="0.55"/>
+            <circle cx="50" cy="38" r="24" fill="var(--forest-light)" opacity="0.5"/>
+            <circle cx="155" cy="32" r="22" fill="var(--sage)" opacity="0.55"/>
+            <circle cx="75" cy="20" r="20" fill="var(--leaf)" opacity="0.5"/>
+            <circle cx="130" cy="15" r="18" fill="var(--moss)" opacity="0.5"/>
+            <circle cx="100" cy="30" r="28" fill="var(--forest-light)" opacity="0.45"/>
+            <circle cx="65" cy="60" r="16" fill="var(--sage)" opacity="0.4"/>
+            <circle cx="140" cy="52" r="15" fill="var(--leaf)" opacity="0.45"/>
+            <circle cx="100" cy="10" r="16" fill="var(--moss)" opacity="0.4"/>
+            <!-- Sunbeam sparkles -->
+            <circle cx="60" cy="50" r="3" fill="var(--sunbeam)" opacity="0.8">
+              <animate attributeName="opacity" values="0.3;1;0.3" dur="3s" repeatCount="indefinite"/>
+            </circle>
+            <circle cx="140" cy="40" r="2.5" fill="var(--sunbeam)" opacity="0.7">
+              <animate attributeName="opacity" values="0.5;1;0.5" dur="2.5s" repeatCount="indefinite"/>
+            </circle>
+            <circle cx="100" cy="20" r="2" fill="var(--sunbeam)" opacity="0.9">
+              <animate attributeName="opacity" values="0.4;1;0.4" dur="2s" repeatCount="indefinite"/>
+            </circle>
+            <!-- Blossoms -->
+            <circle cx="45" cy="55" r="5" fill="var(--petal-pink)" opacity="0.75"/>
+            <circle cx="50" cy="62" r="4" fill="var(--petal-pink)" opacity="0.6"/>
+            <circle cx="155" cy="48" r="4.5" fill="var(--petal-pink)" opacity="0.7"/>
+            <circle cx="80" cy="15" r="3.5" fill="var(--petal-pink)" opacity="0.65"/>
+            <circle cx="120" cy="10" r="3" fill="var(--petal-pink)" opacity="0.55"/>
+            <!-- Small flowers at base -->
+            <circle cx="70" cy="202" r="3" fill="var(--sunbeam)" opacity="0.6"/>
+            <circle cx="130" cy="204" r="2.5" fill="var(--petal-pink)" opacity="0.6"/>
+          </svg>
+        </div>
+      </div>
+      <div class="tree-info">
+        <div class="tree-stage-number">04</div>
+        <h3 class="tree-stage-title" data-lang-en="In Full Bloom" data-lang-de="In voller Blüte">In Full Bloom</h3>
+        <p class="tree-stage-desc" data-lang-en="Your website stands tall, mighty, and radiant — a living digital presence that truly represents you. Launched, polished, and ready to welcome the world beneath its canopy." data-lang-de="Deine Website steht groß, stark und strahlend da — eine lebendige digitale Präsenz, die dich wirklich repräsentiert. Gestartet, poliert und bereit, die Welt unter ihrer Krone willkommen zu heißen.">Your website stands tall, mighty, and radiant — a living digital presence that truly represents you. Launched, polished, and ready to welcome the world beneath its canopy.</p>
+        <span class="tree-stage-timeline" data-lang-en="🚀 Launch Day" data-lang-de="🚀 Launch-Tag">🚀 Launch Day</span>
+      </div>
+      <div class="trunk-node"></div>
+    </div>
+  </div>
+
+  <!-- Updates & Timeline Note -->
+  <div class="updates-note reveal" style="margin-top: 40px;">
+    <p data-lang-en-html="<strong>Three feedback rounds are included</strong> in every project. Need additional revisions after launch? I'm happy to help at a small hourly rate. One-page sites are typically delivered within <strong>4 weeks</strong>, and full websites within <strong>1–3 months</strong> depending on scope." data-lang-de-html="<strong>Drei Feedbackrunden sind</strong> in jedem Projekt enthalten. Brauchst du nach dem Launch weitere Änderungen? Ich helfe gerne zu einem kleinen Stundensatz. One-Page Websites werden in der Regel innerhalb von <strong>4 Wochen</strong> geliefert, komplette Websites innerhalb von <strong>1–3 Monaten</strong> je nach Umfang."><strong>Three feedback rounds are included</strong> in every project. Need additional revisions after launch? I'm happy to help at a small hourly rate. One-page sites are typically delivered within <strong>4 weeks</strong>, and full websites within <strong>1–3 months</strong> depending on scope.</p>
+  </div>
+</section>
+
+<!-- =========== MAINTENANCE =========== -->
+<section class="maintenance" id="maintenance">
+  <div class="section-header reveal">
+    <p class="section-eyebrow" data-lang-en="After Launch" data-lang-de="Nach dem Launch">After Launch</p>
+    <h2 class="section-title" data-lang-en-html="Keep your site <em>flourishing</em>" data-lang-de-html="Halte deine Website <em>am Blühen</em>">Keep your site <em>flourishing</em></h2>
+  </div>
+  <p class="maintenance-desc reveal" data-lang-en="A garden needs tending. I offer monthly care subscriptions to keep your website healthy, updated, and growing — so you can focus on what you do best." data-lang-de="Ein Garten braucht Pflege. Ich biete monatliche Betreuungspakete, um deine Website gesund, aktuell und wachsend zu halten — damit du dich auf das konzentrieren kannst, was du am besten kannst.">A garden needs tending. I offer monthly care subscriptions to keep your website healthy, updated, and growing — so you can focus on what you do best.</p>
+
+  <div class="maintenance-features reveal">
+    <div class="maint-feature">
+      <div class="maint-feature-icon">🔧</div>
+      <h4 class="maint-feature-name" data-lang-en="Website Upkeep" data-lang-de="Website-Pflege">Website Upkeep</h4>
+      <p class="maint-feature-desc" data-lang-en="Regular updates, security patches, and performance monitoring to keep things running smoothly." data-lang-de="Regelmäßige Updates, Sicherheitspatches und Performance-Monitoring, damit alles reibungslos läuft.">Regular updates, security patches, and performance monitoring to keep things running smoothly.</p>
+    </div>
+    <div class="maint-feature">
+      <div class="maint-feature-icon">📈</div>
+      <h4 class="maint-feature-name" data-lang-en="SEO Optimization" data-lang-de="SEO-Optimierung">SEO Optimization</h4>
+      <p class="maint-feature-desc" data-lang-en="Ongoing search engine improvements to help more people discover your beautiful site." data-lang-de="Laufende Suchmaschinenoptimierung, damit mehr Menschen deine schöne Website entdecken.">Ongoing search engine improvements to help more people discover your beautiful site.</p>
+    </div>
+    <div class="maint-feature">
+      <div class="maint-feature-icon">✏️</div>
+      <h4 class="maint-feature-name" data-lang-en="Content Updates" data-lang-de="Inhaltsaktualisierungen">Content Updates</h4>
+      <p class="maint-feature-desc" data-lang-en="Need text or image changes? Just send them my way and I'll take care of it." data-lang-de="Brauchst du Text- oder Bildänderungen? Schick sie mir einfach und ich kümmere mich darum.">Need text or image changes? Just send them my way and I'll take care of it.</p>
+    </div>
+  </div>
+
+  <div class="maintenance-note reveal" data-lang-en-html="📋 <strong>Please note:</strong> Content changes submitted during maintenance should be sent at least <strong>1 week before</strong> the expected execution date to ensure timely delivery." data-lang-de-html="📋 <strong>Bitte beachte:</strong> Inhaltsänderungen im Rahmen der Wartung sollten mindestens <strong>1 Woche vor</strong> dem gewünschten Umsetzungsdatum eingereicht werden.">
+    📋 <strong>Please note:</strong> Content changes submitted during maintenance should be sent at least <strong>1 week before</strong> the expected execution date to ensure timely delivery.
+  </div>
+</section>
+
+<!-- =========== FOOTER / CONTACT =========== -->
+<section class="footer-section" id="contact">
+  <div class="grass-ground"></div>
+
+  <!-- SVG Grass blades -->
+  <svg class="grass-blades" viewBox="0 0 1200 300" preserveAspectRatio="none" style="position: absolute; bottom: 0; left: 0; width: 100%; height: 30%; opacity: 0.3;">
+    <path d="M0,300 L0,250 Q10,200 15,250 Q20,180 25,250 Q30,210 35,250 Q40,190 45,250 Q50,220 55,250 Q60,185 65,250 Q70,210 75,250 Q80,195 85,250 Q90,220 95,250 Q100,200 105,250 Q110,215 115,250 Q120,190 125,250 Q130,225 135,250 Q140,200 145,250 Q150,210 155,250 Q160,190 165,250 Q170,215 175,250 Q180,195 185,250 Q190,220 195,250 Q200,200 205,250 Q210,215 215,250 Q220,190 225,250 Q230,210 235,250 Q240,200 245,250 Q250,225 255,250 Q260,195 265,250 Q270,215 275,250 Q280,190 285,250 Q290,210 295,250 Q300,200 305,250 Q310,215 315,250 Q320,190 325,250 Q330,210 335,250 Q340,195 345,250 Q350,220 355,250 Q360,185 365,250 Q370,210 375,250 Q380,200 385,250 Q390,220 395,250 Q400,195 405,250 Q410,210 415,250 Q420,185 425,250 Q430,215 435,250 Q440,195 445,250 Q450,210 455,250 Q460,190 465,250 Q470,215 475,250 Q480,200 485,250 Q490,220 495,250 Q500,190 505,250 Q510,210 515,250 Q520,200 525,250 Q530,215 535,250 Q540,190 545,250 Q550,210 555,250 Q560,195 565,250 Q570,220 575,250 Q580,185 585,250 Q590,210 595,250 Q600,200 605,250 Q610,215 615,250 Q620,190 625,250 Q630,210 635,250 Q640,200 645,250 Q650,220 655,250 Q660,190 665,250 Q670,210 675,250 Q680,195 685,250 Q690,215 695,250 Q700,190 705,250 Q710,210 715,250 Q720,200 725,250 Q730,220 735,250 Q740,185 745,250 Q750,210 755,250 Q760,195 765,250 Q770,215 775,250 Q780,190 785,250 Q790,210 795,250 Q800,200 805,250 Q810,215 815,250 Q820,190 825,250 Q830,210 835,250 Q840,200 845,250 Q850,220 855,250 Q860,185 865,250 Q870,210 875,250 Q880,195 885,250 Q890,215 895,250 Q900,190 905,250 Q910,210 915,250 Q920,200 925,250 Q930,220 935,250 Q940,185 945,250 Q950,210 955,250 Q960,195 965,250 Q970,215 975,250 Q980,190 985,250 Q990,210 995,250 Q1000,200 1005,250 Q1010,215 1015,250 Q1020,190 1025,250 Q1030,210 1035,250 Q1040,200 1045,250 Q1050,220 1055,250 Q1060,185 1065,250 Q1070,210 1075,250 Q1080,195 1085,250 Q1090,215 1095,250 Q1100,190 1105,250 Q1110,210 1115,250 Q1120,200 1125,250 Q1130,215 1135,250 Q1140,190 1145,250 Q1150,210 1155,250 Q1160,200 1165,250 Q1170,220 1175,250 Q1180,195 1185,250 Q1190,210 1195,250 L1200,250 L1200,300 L0,300 Z" fill="var(--moss)"/>
+  </svg>
+
+  <!-- Daisies -->
+  <svg class="daisy" style="left: 15%; bottom: 3%; animation: daisy-sway 4s ease-in-out infinite;" width="30" height="50" viewBox="0 0 30 50">
+    <line x1="15" y1="50" x2="15" y2="20" stroke="var(--moss)" stroke-width="2"/>
+    <circle cx="15" cy="18" r="4" fill="var(--sunbeam)"/>
+    <ellipse cx="15" cy="12" rx="3" ry="5" fill="white" opacity="0.9"/>
+    <ellipse cx="21" cy="18" rx="5" ry="3" fill="white" opacity="0.9"/>
+    <ellipse cx="15" cy="24" rx="3" ry="5" fill="white" opacity="0.9"/>
+    <ellipse cx="9" cy="18" rx="5" ry="3" fill="white" opacity="0.9"/>
+  </svg>
+  <svg class="daisy" style="right: 20%; bottom: 4%; animation: daisy-sway 5s ease-in-out infinite; animation-delay: -1.5s;" width="25" height="40" viewBox="0 0 25 40">
+    <line x1="12" y1="40" x2="12" y2="18" stroke="var(--moss)" stroke-width="1.5"/>
+    <circle cx="12" cy="16" r="3.5" fill="var(--sunbeam)"/>
+    <ellipse cx="12" cy="11" rx="2.5" ry="4.5" fill="white" opacity="0.9"/>
+    <ellipse cx="17" cy="16" rx="4.5" ry="2.5" fill="white" opacity="0.9"/>
+    <ellipse cx="12" cy="21" rx="2.5" ry="4.5" fill="white" opacity="0.9"/>
+    <ellipse cx="7" cy="16" rx="4.5" ry="2.5" fill="white" opacity="0.9"/>
+  </svg>
+
+  <div class="footer-content">
+    <div class="footer-illustration">
+      <img src="new image.png" alt="Adeline relaxing in the grass with a ukulele" style="width: 280px; height: auto; border-radius: 20px; object-fit: cover;">
+    </div>
+
+    <h2 class="footer-tagline" data-lang-en-html="Let's make something <em>beautiful</em>" data-lang-de-html="Lass uns etwas <em>Schönes</em> erschaffen">Let's make something <em>beautiful</em></h2>
+    <p class="footer-text" data-lang-en="Ready to plant the seed for your dream website? I'd love to hear your story and help it bloom online." data-lang-de="Bereit, den Samen für deine Traumwebsite zu pflanzen? Ich würde gerne deine Geschichte hören und sie online zum Blühen bringen.">Ready to plant the seed for your dream website? I'd love to hear your story and help it bloom online.</p>
+    <a href="mailto:hello@studioadeline.com" class="footer-cta">
+      <span data-lang-en="Say Hello 🌸" data-lang-de="Sag Hallo 🌸">Say Hello 🌸</span>
+    </a>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 Studio Adeline</span>
+    <span data-lang-en="Crafted with sunshine & good vibes" data-lang-de="Mit Sonnenschein & guter Laune gestaltet">Crafted with sunshine & good vibes</span>
+  </div>
+</section>
+
+<script>
+// =========== CUSTOM CURSOR ===========
+const cursorGlow = document.getElementById('cursorGlow');
+const cursorDot = document.getElementById('cursorDot');
+let mouseX = 0, mouseY = 0;
+let glowX = 0, glowY = 0;
+
+document.addEventListener('mousemove', (e) => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+  cursorDot.style.left = mouseX + 'px';
+  cursorDot.style.top = mouseY + 'px';
+});
+
+function animateCursor() {
+  glowX += (mouseX - glowX) * 0.15;
+  glowY += (mouseY - glowY) * 0.15;
+  cursorGlow.style.left = glowX + 'px';
+  cursorGlow.style.top = glowY + 'px';
+  requestAnimationFrame(animateCursor);
+}
+animateCursor();
+
+// Hover detection for interactive elements
+document.querySelectorAll('a, .form-option, .form-checkbox, .offering-card, .maint-feature').forEach(el => {
+  el.addEventListener('mouseenter', () => cursorGlow.classList.add('hovering'));
+  el.addEventListener('mouseleave', () => cursorGlow.classList.remove('hovering'));
+});
+
+// =========== FLOATING PARTICLES ===========
+const particlesContainer = document.getElementById('particles');
+
+function createParticle() {
+  const particle = document.createElement('div');
+  particle.classList.add('particle');
+  const size = Math.random() * 6 + 2;
+  const isGold = Math.random() > 0.5;
+  particle.style.width = size + 'px';
+  particle.style.height = size + 'px';
+  particle.style.left = Math.random() * 100 + '%';
+  particle.style.background = isGold
+    ? `radial-gradient(circle, rgba(244,232,161,${0.6 + Math.random()*0.4}), transparent)`
+    : `radial-gradient(circle, rgba(168,196,144,${0.4 + Math.random()*0.4}), transparent)`;
+  particle.style.boxShadow = isGold
+    ? `0 0 ${size*2}px rgba(244,232,161,0.5)`
+    : `0 0 ${size*2}px rgba(168,196,144,0.4)`;
+  particle.style.animationDuration = (Math.random() * 20 + 20) + 's';
+  particle.style.animationDelay = (Math.random() * 10) + 's';
+  particlesContainer.appendChild(particle);
+
+  setTimeout(() => particle.remove(), 25000);
+}
+
+// Initial burst
+for (let i = 0; i < 20; i++) {
+  setTimeout(createParticle, i * 200);
+}
+// Ongoing
+setInterval(createParticle, 2000);
+
+// =========== NAV SCROLL EFFECT ===========
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 80);
+});
+
+// =========== VINE GROWTH ON SCROLL ===========
+const vineLeftPath = document.getElementById('vineLeftPath');
+const vineRightPath = document.getElementById('vineRightPath');
+const vineLeaves = document.querySelectorAll('.vine-leaf');
+const vineBlossoms = document.querySelectorAll('.vine-blossom');
+
+function updateVines() {
+  const scrollPercent = window.scrollY / (document.body.scrollHeight - window.innerHeight);
+  const maxDash = 2000;
+  const offset = maxDash - (scrollPercent * maxDash);
+
+  vineLeftPath.style.strokeDashoffset = offset;
+  vineRightPath.style.strokeDashoffset = offset;
+
+  // Show leaves progressively
+  vineLeaves.forEach((leaf, i) => {
+    const threshold = (i + 1) / (vineLeaves.length + 1);
+    leaf.classList.toggle('visible', scrollPercent > threshold * 0.7);
+  });
+
+  // Show blossoms later
+  vineBlossoms.forEach((blossom, i) => {
+    const threshold = (i + 1) / (vineBlossoms.length + 1);
+    blossom.classList.toggle('visible', scrollPercent > threshold * 0.8 + 0.1);
+  });
+}
+
+window.addEventListener('scroll', updateVines);
+updateVines();
+
+// =========== SCROLL REVEAL ===========
+const revealElements = document.querySelectorAll('.reveal, .tree-stage');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+
+revealElements.forEach(el => observer.observe(el));
+
+// =========== PROJECT ESTIMATOR ===========
+let selectedType = null;
+let selectedPages = null;
+let selectedClient = null;
+
+function selectOption(el, groupId) {
+  const group = document.getElementById(groupId);
+  group.querySelectorAll('.form-option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+
+  if (groupId === 'typeOptions') selectedType = el;
+  if (groupId === 'pageOptions') selectedPages = el;
+  if (groupId === 'clientOptions') selectedClient = el;
+
+  calculateEstimate();
+}
+
+function toggleCheckbox(el) {
+  el.classList.toggle('checked');
+  calculateEstimate();
+}
+
+function calculateEstimate() {
+  if (!selectedType) return;
+
+  let base = parseInt(selectedType.dataset.base);
+  let typeVal = selectedType.dataset.value;
+
+  // Page multiplier (only for full websites)
+  let pageMult = 1;
+  if (typeVal === 'full' && selectedPages) {
+    pageMult = parseFloat(selectedPages.dataset.mult);
+  }
+
+  // Client multiplier
+  let clientMult = 1;
+  if (selectedClient) {
+    clientMult = parseFloat(selectedClient.dataset.mult);
+  }
+
+  // Extras
+  let extras = 0;
+  document.querySelectorAll('.form-checkbox.checked').forEach(cb => {
+    extras += parseInt(cb.dataset.value);
+  });
+
+  let total = Math.round((base * pageMult * clientMult) + extras);
+
+  // Round to nearest 50
+  total = Math.round(total / 50) * 50;
+
+  // Timeline
+  let timeline = '';
+  const lang = currentLang || 'en';
+  if (lang === 'de') {
+    if (typeVal === 'landing') timeline = 'Geschätzte Lieferzeit: 2–3 Wochen';
+    else if (typeVal === 'onepage') timeline = 'Geschätzte Lieferzeit: ~4 Wochen';
+    else timeline = 'Geschätzte Lieferzeit: 1–3 Monate';
+  } else {
+    if (typeVal === 'landing') timeline = 'Estimated delivery: 2–3 weeks';
+    else if (typeVal === 'onepage') timeline = 'Estimated delivery: ~4 weeks';
+    else timeline = 'Estimated delivery: 1–3 months';
+  }
+
+  document.getElementById('estimatePrice').textContent = '€' + total.toLocaleString();
+  document.getElementById('estimateTimeline').textContent = timeline;
+
+  // Animate price
+  document.getElementById('estimatePrice').style.transform = 'scale(1.1)';
+  setTimeout(() => {
+    document.getElementById('estimatePrice').style.transform = 'scale(1)';
+  }, 200);
+}
+
+// =========== PARALLAX ON MOUSE FOR HERO ===========
+const heroContent = document.querySelector('.hero-content');
+const heroLightRays = document.querySelector('.hero-light-rays');
+
+document.querySelector('.hero').addEventListener('mousemove', (e) => {
+  const rect = e.currentTarget.getBoundingClientRect();
+  const x = (e.clientX - rect.left) / rect.width - 0.5;
+  const y = (e.clientY - rect.top) / rect.height - 0.5;
+
+  heroContent.style.transform = `translate(${x * 10}px, ${y * 8}px)`;
+  heroLightRays.style.transform = `translateX(calc(-50% + ${x * 20}px))`;
+});
+
+// =========== SMOOTH SCROLL FOR NAV LINKS ===========
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+    const target = document.querySelector(link.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+// =========== TOUCH DEVICE FALLBACK ===========
+if ('ontouchstart' in window) {
+  document.body.style.cursor = 'auto';
+  cursorGlow.style.display = 'none';
+  cursorDot.style.display = 'none';
+}
+
+// =========== HAMBURGER MENU ===========
+function toggleMenu() {
+  document.getElementById('hamburger').classList.toggle('open');
+  document.querySelector('.nav-links').classList.toggle('open');
+}
+
+// Close menu when a nav link is clicked
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => {
+    document.getElementById('hamburger').classList.remove('open');
+    document.querySelector('.nav-links').classList.remove('open');
+  });
+});
+
+// =========== LANGUAGE SWITCHER ===========
+let currentLang = localStorage.getItem('studio-adeline-lang') || 'en';
+
+function setLanguage(lang) {
+  currentLang = lang;
+  localStorage.setItem('studio-adeline-lang', lang);
+  document.documentElement.lang = lang;
+
+  // Update toggle buttons
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.textContent.trim() === lang.toUpperCase());
+  });
+
+  // Swap text content (plain text)
+  document.querySelectorAll('[data-lang-' + lang + ']').forEach(el => {
+    if (!el.hasAttribute('data-lang-' + lang + '-html')) {
+      el.textContent = el.getAttribute('data-lang-' + lang);
+    }
+  });
+
+  // Swap HTML content (elements with inner HTML like <em>)
+  document.querySelectorAll('[data-lang-' + lang + '-html]').forEach(el => {
+    el.innerHTML = el.getAttribute('data-lang-' + lang + '-html');
+  });
+
+  // Re-calculate estimate in new language if active
+  if (selectedType) calculateEstimate();
+}
+
+// Apply saved language on load
+if (currentLang !== 'en') {
+  setLanguage(currentLang);
+}
+</script>
+</body>
+</html>
